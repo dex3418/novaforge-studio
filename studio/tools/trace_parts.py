@@ -39,7 +39,7 @@ for i,v in enumerate(VIEWS):
     for k,n in enumerate(names,1):
         m=own==k;area=int(m.sum())
         if area<20: parts[n]={'area':area};continue
-        k0=k-1;chan=2-(k0//8);own_shape=((shp[:,:,chan]>>(k0%8))&1)>0
+        k0=k-1;chan=2-(k0//8);own_shape=cv2.erode((((shp[:,:,chan]>>(k0%8))&1)>0).astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17)))>0   # only well inside the part's own shape, so no flat pads grow at its edges
         md=(cv2.dilate(m.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11)))>0)&ref
         L={q:(cls==j)&md for j,q in enumerate(keys)}
         parts[n]={'area':area,'base':paths((L['skin']|L['shade']|L['outline'])&md),'skin':paths(((L['skin']|L['shade'])&md&inner)|(own_shape&ref&inner)),'shade':paths(L['shade']&md&inner),'outline':paths(L['outline'],min_area=3)}

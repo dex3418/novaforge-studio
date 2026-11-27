@@ -41,7 +41,7 @@
       if (L0 < 1) continue;
       const e0 = [(a0[2] - a0[0]) / L0, (a0[3] - a0[1]) / L0], n0 = [-e0[1], e0[0]];
       const e1 = L1 > 1e-6 ? [(a1[2] - a1[0]) / L1, (a1[3] - a1[1]) / L1] : e0, n1 = [-e1[1], e1[0]];
-      const sc = Math.max(0.15, Math.min(1.6, L1 / L0));
+      const sc = Math.max(0.35, Math.min(1.6, L1 / L0));
       // G = sc * e1 e0^T + n1 n0^T ; p' = a1 + G (P + t - a0)
       const G = [[sc * e1[0] * e0[0] + n1[0] * n0[0], sc * e1[0] * e0[1] + n1[0] * n0[1]], [sc * e1[1] * e0[0] + n1[1] * n0[0], sc * e1[1] * e0[1] + n1[1] * n0[1]]];
       const qx = tx - a0[0], qy = ty - a0[1];
