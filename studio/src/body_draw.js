@@ -19,7 +19,7 @@
   const BOX = { w: 340, h: 630 };
 
   // ---- the body's measurements, taken from the reference picture (all in box units) ----
-  const M = {
+  const MBASE = {
     head: { c: [0, 484, -16], r: [130, 147, 134] },
     jaw: { c: [0, 432, -10], r: [122, 92, 100] },
     ear: { c: [122, 418, -6], r: [12, 26, 18] },
@@ -59,7 +59,8 @@
 
   // the body in 3D: a list of primitives { kind:'ellipsoid'|'capsule', ... } with a layer for tie-breaking
   const Rn0 = (R) => R;
-  function body(angles0) {
+  function body(angles0, Mover) {
+    const M = Mover || MBASE;
     const A = withRest(angles0);
     const P = [];
     const Rw = upright(A, 'waist');                      // torso lean
@@ -107,6 +108,27 @@
     return P;
   }
 
+  // A body with other proportions (a toddler, an old man). f = { head, leg, width, arm }, each 1 = the standard body.
+  // Everything above the ankles moves with the leg length so the feet stay on the ground.
+  function scaled(f) {
+    const hs = (f && f.head) || 1, lf = (f && f.leg) || 1, tw = (f && f.width) || 1, af = (f && f.arm) || 1;
+    const M = JSON.parse(JSON.stringify(MBASE)), up = 138 * (lf - 1), nt = 332 + up;   // nt: where the neck meets the head
+    const hy = nt + (MBASE.head.c[1] - 332) * hs;
+    M.head.r = MBASE.head.r.map((v) => v * hs); M.head.c = [0, hy, MBASE.head.c[2] * hs];
+    M.jaw.r = MBASE.jaw.r.map((v) => v * hs); M.jaw.c = [0, hy + (MBASE.jaw.c[1] - MBASE.head.c[1]) * hs, MBASE.jaw.c[2] * hs];
+    M.ear.r = MBASE.ear.r.map((v) => v * hs); M.ear.c = [MBASE.ear.c[0] * hs, hy + (MBASE.ear.c[1] - MBASE.head.c[1]) * hs, MBASE.ear.c[2] * hs];
+    M.neck.r = MBASE.neck.r * Math.sqrt(hs * tw);
+    M.trunk.top = MBASE.trunk.top + up; M.trunk.bottom = MBASE.trunk.bottom + up; M.trunk.rTop = MBASE.trunk.rTop * tw; M.trunk.rBottom = MBASE.trunk.rBottom * tw;
+    M.pelvis.c = [0, MBASE.pelvis.c[1] + up, MBASE.pelvis.c[2]]; M.pelvis.r = [MBASE.pelvis.r[0] * tw, MBASE.pelvis.r[1], MBASE.pelvis.r[2] * tw];
+    M.shoulder = [MBASE.shoulder[0] * tw, MBASE.shoulder[1] + up, MBASE.shoulder[2]];
+    M.elbowLen = MBASE.elbowLen * af; M.wristLen = MBASE.wristLen * af; M.hand.len = MBASE.hand.len * af;
+    for (const k of ['r0', 'r1', 'r2']) M.arm[k] = MBASE.arm[k] * Math.sqrt(af * tw);
+    M.hip = [MBASE.hip[0] * tw, MBASE.hip[1] + up, MBASE.hip[2]]; M.thighLen = MBASE.thighLen * lf; M.calfLen = MBASE.calfLen * lf;
+    for (const k of ['r0', 'r1', 'r2']) M.leg[k] = MBASE.leg[k] * tw;
+    M.foot.r = [MBASE.foot.r[0] * tw, MBASE.foot.r[1], MBASE.foot.r[2]];
+    return M;
+  }
+
   // ---- the camera ----
   function camera(view) {
     const p = rad(VIEW_YAW[view]);
@@ -140,7 +162,7 @@
   function shapes(o) {
     const view = (o && o.view) || 'front';
     const cam = camera(view);
-    const list = body(o && o.angles).map((p) => project(p, cam));
+    const list = body(o && o.angles, o && o.M).map((p) => project(p, cam));
     list.sort((a, b) => (Math.abs(a.depth - b.depth) < 30 ? a.layer - b.layer : a.depth - b.depth));
     return list;
   }
@@ -201,5 +223,5 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(f).join(' ')}" width="${f(vb[2] * k)}" height="${f(vb[3] * k)}">${opt.background ? `<rect x="${f(vb[0])}" y="${f(vb[1])}" width="${f(vb[2])}" height="${f(vb[3])}" fill="${opt.background}"/>` : ''}${body}</svg>`;
   }
 
-  return { COLORS, BOX, VIEW_YAW, M, REST, shapes, draw, body, groupsOf, capsulePath };
+  return { COLORS, BOX, VIEW_YAW, M: MBASE, REST, shapes, draw, body, groupsOf, capsulePath, scaled };
 }));
