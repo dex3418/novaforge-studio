@@ -23,14 +23,15 @@
     head: { c: [0, 484, -16], r: [130, 147, 134] },
     jaw: { c: [0, 432, -10], r: [122, 92, 100] },
     ear: { c: [122, 418, -6], r: [12, 26, 18] },
+    pelvis: { c: [0, 172, 2], r: [80, 54, 66] },   // the base of the body: below the waist line (y 200), above the legs
     trunk: { zoff: -6, top: 256, bottom: 200, rTop: 70, rBottom: 82, depth: 0.85 },   // ONE body piece, neck base to crotch
     neck: { r: 34, depth: 1.1 },
-    shoulder: [46, 304, 6], elbowLen: 82, wristLen: 80,
-    arm: { r0: 33, r1: 24, r2: 15 },
-    hand: { len: 34, r0: 15, r1: 9 },
-    hip: [46, 118, 0], thighLen: 48, calfLen: 48,
+    shoulder: [56, 303, 6], elbowLen: 70, wristLen: 65,
+    arm: { r0: 28, r1: 21, r2: 14 },
+    hand: { len: 48, r0: 15, r1: 9 },
+    hip: [43, 170, 0], thighLen: 76, calfLen: 62,
     leg: { r0: 34, r1: 30, r2: 25 },
-    foot: { r: [30, 11, 38], fwd: 9 },
+    foot: { r: [30, 11, 38], fwd: 9, drop: 18 },
   };
 
   // ---- small 3D helpers ----
@@ -46,7 +47,7 @@
   const upright = (angles, j) => { const a = ang(angles, j); return mul(rotSide(-a.side), rotFb(-a.fb)); };
 
   // rest pose: arms hang a little out, as in the reference
-  const REST = { shoulder_l: { side: 37, fb: -9 }, shoulder_r: { side: 37, fb: -9 }, elbow_l: { fb: 6 }, elbow_r: { fb: 6 }, hip_l: { side: 4.5 }, hip_r: { side: 4.5 } };
+  const REST = { shoulder_l: { side: 40, fb: -9 }, shoulder_r: { side: 40, fb: -9 }, elbow_l: { fb: 6 }, elbow_r: { fb: 6 }, hip_l: { side: 4.5 }, hip_r: { side: 4.5 } };
   function withRest(angles) {
     const out = {};
     for (const j of new Set(Object.keys(REST).concat(Object.keys(angles || {})))) {
@@ -68,6 +69,7 @@
     const T = M.trunk;
     // the whole trunk (chest, belly, pelvis) is one tapered piece
     P.push({ kind: 'capsule', name: 'trunk', group: 'core', a: add(waist, app(Rw, [0, T.top - T.bottom, 0])), b: waist, ra: T.rTop, rb: T.rBottom, zr: T.depth, layer: 4 });
+    P.push({ kind: 'ellipsoid', name: 'pelvis', group: 'core', c: M.pelvis.c, r: M.pelvis.r, R: I3, layer: 3 });
     const neckTop = add(waist, app(Rw, [0, 132, 0]));
     P.push({ kind: 'capsule', name: 'neck', group: 'core', a: add(waist, app(Rw, [0, 118, 0])), b: add(neckTop, app(Rn, [0, 10, 0])), ra: M.neck.r, rb: M.neck.r, zr: M.neck.depth, layer: 3 });
     const headC = add(neckTop, app(Rn, [0, M.head.c[1] - neckTop[1], 0]));
@@ -94,7 +96,7 @@
       const L2 = mul(L1, hang(A, 'knee_' + side, true));
       const an = add(kn, app(L2, [0, -M.calfLen, 0]));
       const L3 = mul(L2, hang(A, 'ankle_' + side));
-      const ft = add(an, app(L3, [0, -M.foot.r[1] * 0.4, M.foot.fwd]));
+      const ft = add(an, app(L3, [0, -M.foot.drop, M.foot.fwd]));
       P.push({ kind: 'capsule', name: 'thigh_' + side, group: 'leg' + side, a: hp, b: kn, ra: M.leg.r0, rb: M.leg.r1, layer: 1 });
       P.push({ kind: 'capsule', name: 'calf_' + side, group: 'leg' + side, a: kn, b: an, ra: M.leg.r1, rb: M.leg.r2, layer: 1 });
       P.push({ kind: 'ellipsoid', name: 'foot_' + side, group: 'leg' + side, c: ft, r: M.foot.r, R: L3, layer: 1 });

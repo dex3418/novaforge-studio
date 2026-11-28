@@ -7,7 +7,7 @@
   const POSES = {
     standing: {},
     walking: { hip_l: { fb: 26 }, knee_l: { fb: 6 }, hip_r: { fb: -22 }, knee_r: { fb: 18 }, shoulder_l: { fb: -28 }, shoulder_r: { fb: 28 }, elbow_l: { fb: 10 }, elbow_r: { fb: 26 } },
-    sitting: { root: { y: -54 }, hip_l: { fb: 90 }, hip_r: { fb: 90 }, knee_l: { fb: 90 }, knee_r: { fb: 90 }, shoulder_l: { fb: 25, side: -20 }, shoulder_r: { fb: 25, side: -20 }, elbow_l: { fb: 70 }, elbow_r: { fb: 70 } },
+    sitting: { root: { y: -76 }, hip_l: { fb: 90 }, hip_r: { fb: 90 }, knee_l: { fb: 90 }, knee_r: { fb: 90 }, shoulder_l: { fb: 25, side: -20 }, shoulder_r: { fb: 25, side: -20 }, elbow_l: { fb: 70 }, elbow_r: { fb: 70 } },
     pointing: { shoulder_r: { side: 40, fb: 55 }, elbow_r: { fb: 0 }, shoulder_l: { side: -14 } },
     waving: { shoulder_r: { side: 95 }, elbow_r: { fb: 15 }, wrist_r: { side: 18 }, shoulder_l: { side: -14 } },
     thinking: { shoulder_r: { fb: 50, side: -22 }, elbow_r: { fb: 125 }, shoulder_l: { fb: 30, side: -20 }, elbow_l: { fb: 95 }, neck: { fb: 10 } },
