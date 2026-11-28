@@ -1,0 +1,214 @@
+{
+ "set": "ghibli",
+ "poses": {
+  "standing": {
+   "front": {
+    "file": "standing__front.png",
+    "w": 243,
+    "h": 420,
+    "ax": 121.0,
+    "ay": 416.0,
+    "quality": "ok"
+   },
+   "front_left_45": {
+    "file": "standing__front_left_45.png",
+    "w": 217,
+    "h": 424,
+    "ax": 106.0,
+    "ay": 420.0,
+    "quality": "ok"
+   },
+   "left_profile": {
+    "file": "standing__left_profile.png",
+    "w": 180,
+    "h": 422,
+    "ax": 83.0,
+    "ay": 417.0,
+    "quality": "ok"
+   }
+  },
+  "walking": {
+   "front": {
+    "file": "walking__front.png",
+    "w": 227,
+    "h": 410,
+    "ax": 113.0,
+    "ay": 416.0,
+    "quality": "ok"
+   },
+   "front_left_45": {
+    "file": "walking__front_left_45.png",
+    "w": 274,
+    "h": 421,
+    "ax": 136.0,
+    "ay": 421.0,
+    "quality": "ok"
+   },
+   "left_profile": {
+    "file": "walking__left_profile.png",
+    "w": 185,
+    "h": 419,
+    "ax": 88.0,
+    "ay": 418.0,
+    "quality": "ok"
+   }
+  },
+  "sitting": {
+   "front": {
+    "file": "sitting__front.png",
+    "w": 187,
+    "h": 371,
+    "ax": 93.0,
+    "ay": 367.0,
+    "quality": "ok"
+   },
+   "front_left_45": {
+    "file": "sitting__front_left_45.png",
+    "w": 209,
+    "h": 375,
+    "ax": 114.0,
+    "ay": 371.0,
+    "quality": "ok"
+   },
+   "left_profile": {
+    "file": "sitting__left_profile.png",
+    "w": 199,
+    "h": 372,
+    "ax": 103.0,
+    "ay": 367.0,
+    "quality": "ok"
+   }
+  },
+  "pointing": {
+   "front": {
+    "file": "pointing__front.png",
+    "w": 221,
+    "h": 420,
+    "ax": 123.0,
+    "ay": 416.0,
+    "quality": "ok"
+   },
+   "front_left_45": {
+    "file": "pointing__front_left_45.png",
+    "w": 260,
+    "h": 425,
+    "ax": 164.0,
+    "ay": 421.0,
+    "quality": "ok"
+   },
+   "left_profile": {
+    "file": "pointing__left_profile.png",
+    "w": 208,
+    "h": 422,
+    "ax": 110.0,
+    "ay": 417.0,
+    "quality": "ok"
+   }
+  },
+  "waving": {
+   "front": {
+    "file": "waving__front.png",
+    "w": 221,
+    "h": 420,
+    "ax": 126.0,
+    "ay": 416.0,
+    "quality": "ok"
+   },
+   "front_left_45": {
+    "file": "waving__front_left_45.png",
+    "w": 203,
+    "h": 424,
+    "ax": 110.0,
+    "ay": 420.0,
+    "quality": "ok"
+   },
+   "left_profile": {
+    "file": "waving__left_profile.png",
+    "w": 219,
+    "h": 422,
+    "ax": 124.0,
+    "ay": 417.0,
+    "quality": "ok"
+   }
+  },
+  "thinking": {
+   "front": {
+    "file": "thinking__front.png",
+    "w": 187,
+    "h": 418,
+    "ax": 97.0,
+    "ay": 414.0,
+    "quality": "ok"
+   },
+   "front_left_45": {
+    "file": "thinking__front_left_45.png",
+    "w": 182,
+    "h": 422,
+    "ax": 105.0,
+    "ay": 418.0,
+    "quality": "ok"
+   },
+   "left_profile": {
+    "file": "thinking__left_profile.png",
+    "w": 181,
+    "h": 422,
+    "ax": 107.0,
+    "ay": 417.0,
+    "quality": "ok"
+   }
+  },
+  "celebrating": {
+   "front": {
+    "file": "celebrating__front.png",
+    "w": 272,
+    "h": 416,
+    "ax": 139.0,
+    "ay": 431.0,
+    "quality": "ok"
+   },
+   "front_left_45": {
+    "file": "celebrating__front_left_45.png",
+    "w": 236,
+    "h": 419,
+    "ax": 119.0,
+    "ay": 435.0,
+    "quality": "ok"
+   },
+   "left_profile": {
+    "file": "celebrating__left_profile.png",
+    "w": 182,
+    "h": 421,
+    "ax": 89.0,
+    "ay": 432.0,
+    "quality": "ok"
+   }
+  },
+  "worried": {
+   "front": {
+    "file": "worried__front.png",
+    "w": 187,
+    "h": 417,
+    "ax": 99.0,
+    "ay": 413.0,
+    "quality": "ok"
+   },
+   "front_left_45": {
+    "file": "worried__front_left_45.png",
+    "w": 188,
+    "h": 418,
+    "ax": 139.0,
+    "ay": 414.0,
+    "quality": "flawed"
+   },
+   "left_profile": {
+    "file": "worried__left_profile.png",
+    "w": 181,
+    "h": 419,
+    "ax": 133.0,
+    "ay": 414.0,
+    "quality": "ok"
+   }
+  }
+ },
+ "unit": 0.6556
+}
