@@ -3,7 +3,7 @@
 // A far limb that is hidden in the reference view borrows the art of the other limb.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./body_draw.js'));
-  else root.NfBodyTraced = factory(root.NfBodyDraw);
+  else root.NfBodyTraced = factory(root.BodyDraw);
 }(typeof self !== 'undefined' ? self : this, function (B) {
   const COL = { base: '#4C281A', skin: '#FEBC8F', shade: '#C37D60' };
   const partner = (n) => (/_l$/.test(n) ? n.replace(/_l$/, '_r') : /_r$/.test(n) ? n.replace(/_r$/, '_l') : null);
