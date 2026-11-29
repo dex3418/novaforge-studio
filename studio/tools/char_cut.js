@@ -40,11 +40,12 @@ const VIEWS = ['front', 'front_left_45', 'left_profile', 'back_left_45', 'back',
     const names = ['head', 'leg', 'width', 'arm'], f = { head: 1, leg: 1, width: 1, arm: 1 };
     const score = (ff, A, view) => { const list = B.shapes({ view, M: B.scaled(ff) }); const pl = place(A, list); return iou(A, list, pl.k, pl.ax, pl.ay); };
     let best = score(f, art.front, 'front'); const start = best;
-    for (const step of [0.16, 0.08, 0.04, 0.02]) for (let sweep = 0; sweep < 2; sweep++) for (const nm of names) for (const sgn of [1, -1]) { for (let t = 0; t < 4; t++) { const g = { ...f, [nm]: f[nm] + sgn * step }; if (g[nm] < 0.6 || g[nm] > 1.6) break; const s = score(g, art.front, 'front'); if (s > best + 1e-4) { best = s; f[nm] = g[nm]; } else break; } }
+    for (const step of [0.16, 0.08, 0.04, 0.02]) for (let sweep = 0; sweep < 2; sweep++) for (const nm of names) for (const sgn of [1, -1]) { for (let t = 0; t < 4; t++) { const g = { ...f, [nm]: f[nm] + sgn * step }; const lo = nm === "arm" ? 0.9 : 0.75, hi = nm === "arm" ? 1.25 : 1.6; if (g[nm] < lo || g[nm] > hi) break; const s = score(g, art.front, 'front'); if (s > best + 1e-4) { best = s; f[nm] = g[nm]; } else break; } }
+    const RA = {};
     const M = B.scaled(f), meta = { fit: f, front_iou_before: start, front_iou_after: best, names: NAMES, M, views: {} }, files = {};
-    const front = place(art.front, B.shapes({ view: 'front', M })); meta.k = front.k;
+    const front = place(art.front, B.shapes({ view: 'front', M, angles: RA })); meta.k = front.k;
     for (const v of views) {
-      const A = art[v], list = B.shapes({ view: v, M }), pl = place(A, list); let bestS = { s: -1 };
+      const A = art[v], list = B.shapes({ view: v, M, angles: RA }), pl = place(A, list); let bestS = { s: -1 };
       for (let dx = -26; dx <= 26; dx += 2) { const s = iou(A, list, pl.k, pl.ax + dx, pl.ay); if (s > bestS.s) bestS = { s, ax: pl.ax + dx }; }
       for (let dx = -2; dx <= 2; dx++) { const s = iou(A, list, pl.k, bestS.ax + dx, pl.ay); if (s > bestS.s) bestS = { s, ax: bestS.ax + dx }; }
       const ax = bestS.ax, ay = pl.ay, k = pl.k;
