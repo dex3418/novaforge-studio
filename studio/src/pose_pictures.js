@@ -39,5 +39,17 @@
     const views = (pose) => [...Object.keys(manifest.poses[pose] || {}), ...Object.keys(MIRROR).filter((v) => (manifest.poses[pose] || {})[MIRROR[v]])];
     return { lookup, choose, draw, poses, views };
   }
-  return { make, MIRROR };
+  // Layers drawn one over another in the same body-box space: the body picture first, then an outfit set cut from a clothing sheet.
+  // layers: [{ api (from make), pose, view, href }]. A layer that has no picture for this pose and view is reported in `missing`, not invented.
+  function stack(o) {
+    const vb = o.viewBox || [-260, -710, 520, 750], k = (o.unit || 380) / 630, f2 = (n) => Math.round(n * 100) / 100;
+    let inner = '', missing = [];
+    for (const l of o.layers) {
+      const svg = l.api.draw({ pose: o.pose, view: o.view, href: l.href, viewBox: vb, unit: o.unit, allowFlawed: o.allowFlawed });
+      if (!svg) { missing.push(l.api.choose(o.pose, o.view, o).reason); continue; }
+      inner += svg.slice(svg.indexOf('>') + 1, svg.lastIndexOf('</svg>'));
+    }
+    return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${f2(vb[2] * k)}" height="${f2(vb[3] * k)}">${o.background ? `<rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="${o.background}"/>` : ''}${inner}</svg>`, missing };
+  }
+  return { make, stack, MIRROR };
 }));

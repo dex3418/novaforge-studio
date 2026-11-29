@@ -33,4 +33,14 @@ t('draw gives an image placed on the feet line, flipped for mirrored views, and 
   assert.ok(/scale\(-1 1\)/.test(P.draw({ pose: 'standing', view: 'right_profile' })));
   assert.strictEqual(P.draw({ pose: 'standing', view: 'back' }), null);
 });
+t('an outfit layer sits over the body picture at the same scale, and a missing view is reported, not invented', () => {
+  const O = require('../src/pose_pictures.js').make(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../library/outfits/green_jacket/index.json'), 'utf8')));
+  assert.strictEqual(O.poses().length, 8);
+  const r = require('../src/pose_pictures.js').stack({ pose: 'waving', view: 'front_right_45', layers: [{ api: P }, { api: O }] });
+  assert.strictEqual((r.svg.match(/<image /g) || []).length, 2); assert.strictEqual((r.svg.match(/scale\(-1 1\)/g) || []).length, 2); assert.strictEqual(r.missing.length, 0);
+  const b = require('../src/pose_pictures.js').stack({ pose: 'waving', view: 'back', layers: [{ api: P }, { api: O }] });
+  assert.strictEqual((b.svg.match(/<image /g) || []).length, 0); assert.strictEqual(b.missing.length, 2);
+  const h = O.lookup('standing', 'front').entry;
+  assert.ok(h.h / 0.62 > 330 && h.h / 0.62 < 450, 'outfit is a headless body: roughly 330-450 box units tall');
+});
 console.log('pose_pictures.test.js: ' + n + ' tests passed');
